@@ -1963,7 +1963,7 @@ function SchematicCanvas() {
             pannable
             zoomable
             style={{ width: 200, height: 150 }}
-            nodeColor={(node) => node.type === "room" ? (isDark ? "#334155" : "#e5e7eb") : "#3b82f6"}
+            nodeColor={(node) => node.type === "room" ? (isDark ? "#262626" : "#e5e7eb") : (isDark ? "#c6ec1b" : "#89a400")}
           />
           {/* ✕ to dismiss the minimap; restore via View ▸ Minimap. Sits at the
               minimap's top-right corner (both anchored bottom-left, 15px margin;
@@ -2030,7 +2030,7 @@ function PrintTitleBlock() {
       <div className="text-[10px] text-gray-400 text-right leading-relaxed">
         <div>{titleBlock.designer && `Designer: ${titleBlock.designer}`}</div>
         <div>{titleBlock.date || today}</div>
-        <div>EasySchematic</div>
+        <div>Stage Flow</div>
       </div>
     </div>
   );
@@ -2045,13 +2045,13 @@ function DemoBanner() {
   if (!isDemo || dismissed) return null;
 
   return (
-    <div className="bg-slate-700 text-slate-200 text-sm px-4 py-2 flex items-center justify-between gap-4" data-print-hide>
+    <div className="bg-[#2d4021] text-[#f2f2f2] text-sm px-4 py-2 flex items-center justify-between gap-4" data-print-hide>
       <span>
         You&apos;re viewing a demo schematic. Start fresh with{" "}
-        <strong>File &gt; New</strong>, or explore to see what EasySchematic can do.
+        <strong>File &gt; New</strong>, or explore to see what Stage Flow Esquemas can do.
       </span>
       <button
-        className="text-slate-400 hover:text-white shrink-0"
+        className="text-[#c6ec1b]/70 hover:text-[#c6ec1b] shrink-0"
         onClick={() => {
           setDismissed(true);
           localStorage.setItem("easyschematic-demo-dismissed", "1");
@@ -2082,8 +2082,8 @@ export default function App() {
   const schematicName = useSchematicStore((s) => s.schematicName);
   useEffect(() => {
     document.title = schematicName
-      ? `${schematicName} — EasySchematic`
-      : "EasySchematic — AV Signal Flow Diagram Tool";
+      ? `${schematicName} — Stage Flow Esquemas`
+      : "Stage Flow Esquemas";
   }, [schematicName]);
 
   // Handle /s/{token} URLs for shared schematics

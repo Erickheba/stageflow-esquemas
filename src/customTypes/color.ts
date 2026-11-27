@@ -11,7 +11,7 @@ import { rgbToAci } from "../dxfExport/units";
  * The canvas backgrounds connections are drawn on: `--color-bg` in src/theme.css
  * (light `:root` and `.dark`). Keep in sync if the theme changes.
  */
-export const CANVAS_SURFACES = { light: "#ffffff", dark: "#0f172a" } as const;
+export const CANVAS_SURFACES = { light: "#ffffff", dark: "#111111" } as const;
 
 /**
  * WCAG 2.1 non-text contrast (1.4.11): 3:1 for graphical objects, which a 2px

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { DEVICE_TEMPLATES } from "../deviceLibrary";
 import { forceFullReset } from "../sw-register";
+import { BrandMark } from "./BrandMark";
+import { BRAND_NAME, SOURCE_URL, UPSTREAM_AUTHOR, UPSTREAM_NAME, UPSTREAM_URL } from "../brand";
 
 declare const __APP_VERSION__: string;
 declare const __BUILD_HASH__: string;
@@ -9,9 +11,9 @@ type Env = "prod" | "beta" | "dev";
 
 function detectEnv(): Env {
   const host = typeof window !== "undefined" ? window.location.hostname : "";
-  if (host === "easyschematic.live" || host === "www.easyschematic.live") return "prod";
-  if (host.startsWith("beta.")) return "beta";
-  return "dev";
+  if (host === "localhost" || host === "127.0.0.1") return "dev";
+  if (host.startsWith("beta.") || host.startsWith("staging.")) return "beta";
+  return "prod";
 }
 
 export default function AboutDialog({ onClose }: { onClose: () => void }) {
@@ -25,7 +27,7 @@ export default function AboutDialog({ onClose }: { onClose: () => void }) {
 
   const copyDebugInfo = async () => {
     const info = [
-      `EasySchematic v${version} (${shortHash}) \u00b7 ${env}`,
+      `${BRAND_NAME} v${version} (${shortHash}) \u00b7 ${env}`,
       `UA: ${navigator.userAgent}`,
       `Viewport: ${window.innerWidth}\u00d7${window.innerHeight}`,
       `Date: ${new Date().toISOString().split("T")[0]}`,
@@ -58,7 +60,7 @@ export default function AboutDialog({ onClose }: { onClose: () => void }) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3 border-b border-[var(--color-border)]">
           <span className="text-sm font-semibold text-[var(--color-text-heading)]">
-            About EasySchematic
+            About {BRAND_NAME}
           </span>
           <button
             onClick={onClose}
@@ -70,10 +72,10 @@ export default function AboutDialog({ onClose }: { onClose: () => void }) {
 
         {/* Body */}
         <div className="px-5 py-5 flex flex-col items-center text-center gap-4">
-          <img src="/favicon.svg" alt="" className="w-12 h-12" />
+          <BrandMark size={56} />
           <div>
-            <div className="text-base font-semibold text-[var(--color-text-heading)]">
-              EasySchematic
+            <div className="font-brand text-base font-semibold text-[var(--color-text-heading)]">
+              {BRAND_NAME}
             </div>
             <div className="text-xs text-[var(--color-text-muted)] mt-0.5">
               Version {version} ({shortHash}) ·{" "}
@@ -104,13 +106,10 @@ export default function AboutDialog({ onClose }: { onClose: () => void }) {
 
           <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs">
             {[
-              { label: "Website", href: "https://easyschematic.live" },
+              { label: "Source code of this version", href: SOURCE_URL },
+              { label: `${UPSTREAM_NAME} (original)`, href: UPSTREAM_URL },
               { label: "Docs", href: "https://docs.easyschematic.live" },
-              { label: "GitHub", href: "https://github.com/duremovich/EasySchematic" },
               { label: "Device Database", href: "https://devices.easyschematic.live" },
-              { label: "Support", href: "mailto:support@easyschematic.live" },
-              { label: "Report a Bug", href: "https://github.com/duremovich/EasySchematic/issues" },
-              { label: "Discord", href: "https://discord.gg/dxXn3Jk2a6" },
             ].map((link) => (
               <a
                 key={link.label}
@@ -127,7 +126,16 @@ export default function AboutDialog({ onClose }: { onClose: () => void }) {
           <div className="w-full h-px bg-[var(--color-border)]" />
 
           <div className="text-[11px] text-[var(--color-text-muted)] leading-relaxed">
-            <div>AGPL-3.0 &middot; &copy; 2025–2026 EasySchematic</div>
+            <div>
+              Based on {UPSTREAM_NAME} &copy; 2025–2026 {UPSTREAM_AUTHOR}, modified by Stage Flow.
+            </div>
+            <div className="mt-0.5">
+              Free software under the GNU AGPL-3.0. You can get, change and share the{" "}
+              <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                source code
+              </a>
+              .
+            </div>
             <div className="mt-0.5">Built with React, React Flow, and Zustand</div>
           </div>
         </div>

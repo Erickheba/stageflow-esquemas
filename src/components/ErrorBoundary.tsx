@@ -24,11 +24,11 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (!this.state.hasError) return this.props.children;
 
     return (
-      <div className="flex flex-col items-center justify-center h-screen bg-slate-900 text-white px-6">
-        <img src="/favicon.svg" alt="EasySchematic" className="w-16 h-16 mb-6" />
+      <div className="flex flex-col items-center justify-center h-screen bg-[#111111] text-white px-6">
+        <img src="/favicon.svg" alt="Stage Flow" className="w-16 h-16 mb-6" />
         <h1 className="text-2xl font-bold mb-2">Something went wrong</h1>
         <p className="text-slate-400 mb-1 text-center max-w-md">
-          EasySchematic hit an unexpected error. Your schematic is saved in your
+          Stage Flow Esquemas hit an unexpected error. Your schematic is saved in your
           browser and will be restored when you reload.
         </p>
         {this.state.error && (

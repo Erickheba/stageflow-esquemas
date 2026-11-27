@@ -1,3 +1,34 @@
+# Stage Flow Esquemas
+
+Editor de diagramas de fluxo de sinal de áudio e vídeo da **Stage Flow**, usado junto com a plataforma Stage Flow.
+
+> **Aviso de modificação (AGPL-3.0, seção 5).** Este projeto é uma versão modificada do
+> [EasySchematic](https://github.com/duremovich/EasySchematic), de duremovich, distribuído sob a
+> GNU Affero General Public License v3.0 (veja [LICENSE](LICENSE)). Modificado pela Stage Flow em
+> novembro de 2026: identidade visual (cores, fonte, logo e nome), editor abrindo direto sem a
+> página de apresentação, e contas e salvamento em nuvem do EasySchematic desligados por padrão.
+> Quem usa esta versão pela internet tem direito ao código-fonte dela (seção 13): o menu
+> **Help → Source Code** e a caixa **About** apontam para `VITE_SOURCE_URL`.
+
+## Configuração de build
+
+| Variável | Para que serve |
+|---|---|
+| `VITE_SOURCE_URL` | Endereço público do código-fonte **desta** versão. Obrigatório pela AGPL antes de publicar. |
+| `VITE_PLATFORM_URL` | Link de volta para a plataforma Stage Flow (logo e menu Help). |
+| `VITE_CLOUD_ENABLED` | `true` liga o login e a nuvem do EasySchematic (servidores de terceiros). Padrão: desligado. |
+
+```
+npm install
+npm run dev
+npm run build          # gera dist/
+npx wrangler deploy    # publica como Worker "stageflow-esquemas" no Cloudflare
+```
+
+---
+
+## README original do EasySchematic
+
 <p align="center">
   <img src="public/favicon.svg" width="128" alt="EasySchematic logo"/>
 </p>

@@ -9,9 +9,9 @@ export default function UpdatePill() {
     <div
       className="text-sm px-4 py-2 flex items-center justify-between gap-4"
       style={{
-        backgroundColor: "#2563eb",
-        color: "#ffffff",
-        borderBottom: "1px solid #1d4ed8",
+        backgroundColor: "#c6ec1b",
+        color: "#111111",
+        borderBottom: "1px solid #89a400",
       }}
       data-print-hide
     >
@@ -20,7 +20,7 @@ export default function UpdatePill() {
       </span>
       <button
         onClick={() => triggerUpdate()}
-        className="text-xs cursor-pointer px-2 py-1 rounded bg-white/15 hover:bg-white/25 transition-colors shrink-0"
+        className="text-xs cursor-pointer px-2 py-1 rounded bg-black/10 hover:bg-black/20 transition-colors shrink-0"
       >
         Reload now
       </button>

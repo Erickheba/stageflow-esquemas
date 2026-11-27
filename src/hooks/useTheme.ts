@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 
-const STORAGE_KEY = "easyschematic-theme";
+const STORAGE_KEY = "stageflow-esquemas-theme";
 
 export function useTheme() {
   const [isDark, setIsDark] = useState(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) return stored === "dark";
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    // Stage Flow brand: dark mode by default.
+    return true;
   });
 
   useEffect(() => {

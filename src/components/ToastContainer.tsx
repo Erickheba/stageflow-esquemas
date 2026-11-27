@@ -22,7 +22,7 @@ const borderByType: Record<Toast["type"], string> = {
 const iconColorByType: Record<Toast["type"], string> = {
   error: "#dc2626",
   success: "#16a34a",
-  info: "#3b82f6",
+  info: "#89a400",
 };
 
 export default function ToastContainer() {

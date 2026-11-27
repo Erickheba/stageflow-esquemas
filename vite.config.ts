@@ -7,7 +7,7 @@ import { readFileSync } from 'fs'
 import { execSync } from 'child_process'
 
 // Use temp dir for cache to avoid file-locking issues
-const cacheDir = path.join(os.tmpdir(), 'vite-easyschematic')
+const cacheDir = path.join(os.tmpdir(), 'vite-stageflow-esquemas')
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'))
 
@@ -49,11 +49,11 @@ export default defineConfig({
         ],
       },
       manifest: {
-        name: 'EasySchematic — AV Signal Flow Diagram Tool',
-        short_name: 'EasySchematic',
-        description: 'Design audio/video signal flow diagrams for broadcast, live production, and AV integration.',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        name: 'Stage Flow Esquemas',
+        short_name: 'Esquemas',
+        description: 'Diagramas de fluxo de sinal de áudio e vídeo da Stage Flow. Baseado no EasySchematic (AGPL-3.0).',
+        theme_color: '#111111',
+        background_color: '#111111',
         display: 'standalone',
         scope: '/',
         start_url: '/',

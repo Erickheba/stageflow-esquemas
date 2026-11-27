@@ -17,6 +17,8 @@ import PreferencesDialog from "./PreferencesDialog";
 import RoomDistancesDialog from "./RoomDistancesDialog";
 import AlignmentMenu from "./AlignmentMenu";
 import UserMenuButton from "./UserMenuButton";
+import { BrandWordmark } from "./BrandMark";
+import { CLOUD_ENABLED, PLATFORM_URL, SOURCE_URL, BRAND_NAME } from "../brand";
 import SchematicBrowser from "./SchematicBrowser";
 import LoginDialog from "./LoginDialog";
 import { checkSession, saveSchematicToCloud, updateSchematicInCloud } from "../templateApi";
@@ -246,7 +248,7 @@ export default function MenuBar() {
     try {
       const handle = await window.showSaveFilePicker({
         suggestedName: `${store.schematicName.replace(/[^a-zA-Z0-9-_ ]/g, "")}.json`,
-        types: [{ description: "EasySchematic files", accept: { "application/json": [".json"] } }],
+        types: [{ description: "Stage Flow Esquemas files", accept: { "application/json": [".json"] } }],
       });
       return handle;
     } catch {
@@ -345,7 +347,7 @@ export default function MenuBar() {
       let handle: FileSystemFileHandle;
       try {
         [handle] = await window.showOpenFilePicker({
-          types: [{ description: "EasySchematic files", accept: { "application/json": [".json"] } }],
+          types: [{ description: "Stage Flow Esquemas files", accept: { "application/json": [".json"] } }],
           multiple: false,
         });
       } catch {
@@ -609,9 +611,13 @@ export default function MenuBar() {
       { type: "item", label: "Save As...", shortcut: "Ctrl+Shift+S", onClick: handleSaveAs },
       { type: "item", label: "Open...", shortcut: "Ctrl+O", onClick: handleOpen },
       { type: "separator" },
-      { type: "item", label: cloudSaving ? "Saving..." : isOnline ? "Save to Cloud" : "Save to Cloud (Offline)", disabled: cloudSaving || !isOnline, onClick: handleCloudSave },
-      { type: "item", label: "My Schematics...", disabled: !isLoggedIn, title: isLoggedIn ? undefined : "Must be logged in", onClick: () => setShowSchematicBrowser(true) },
-      { type: "separator" },
+      ...(CLOUD_ENABLED
+        ? ([
+            { type: "item", label: cloudSaving ? "Saving..." : isOnline ? "Save to Cloud" : "Save to Cloud (Offline)", disabled: cloudSaving || !isOnline, onClick: handleCloudSave },
+            { type: "item", label: "My Schematics...", disabled: !isLoggedIn, title: isLoggedIn ? undefined : "Must be logged in", onClick: () => setShowSchematicBrowser(true) },
+            { type: "separator" },
+          ] as MenuEntry[])
+        : []),
       { type: "item", label: "Save Device Archive", onClick: handleSaveArchive },
       { type: "item", label: "Import Device Archive...", onClick: handleOpenArchive },
       { type: "item", label: "Import Cable Schedule...", onClick: () => setShowCsvImport(true) },
@@ -731,18 +737,24 @@ export default function MenuBar() {
         label: "Device Database \u2197",
         onClick: () => window.open("https://devices.easyschematic.live", "_blank", "noopener,noreferrer"),
       },
-      { type: "separator" },
       {
         type: "item",
-        label: "Landing Page",
-        onClick: () => {
-          localStorage.removeItem("easyschematic-skip-landing");
-          window.location.href = "/";
-        },
+        label: "Source Code (AGPL-3.0) \u2197",
+        onClick: () => window.open(SOURCE_URL, "_blank", "noopener,noreferrer"),
       },
+      { type: "separator" },
+      ...(PLATFORM_URL
+        ? ([
+            {
+              type: "item",
+              label: "Stage Flow Platform \u2197",
+              onClick: () => window.open(PLATFORM_URL, "_blank", "noopener,noreferrer"),
+            },
+          ] as MenuEntry[])
+        : []),
       {
         type: "item",
-        label: "About EasySchematic",
+        label: `About ${BRAND_NAME}`,
         onClick: () => setShowAboutDialog(true),
       },
     ],
@@ -801,15 +813,16 @@ export default function MenuBar() {
   return (
     <div ref={menuBarRef}>
       {/* Desktop menu bar */}
-      <div className="hidden md:flex h-10 bg-[var(--color-surface)] border-b border-[var(--color-border)] items-center px-1 shrink-0 select-none">
+      <div className="font-brand hidden md:flex h-10 bg-[var(--color-surface)] border-b border-[var(--color-border)] items-center px-1 shrink-0 select-none">
         {/* Left: logo + brand + menus */}
         <div className="flex items-center">
-          <div className="flex items-center gap-2 px-3 shrink-0">
-            <img src="/favicon.svg" alt="" className="w-5 h-5" />
-            <span className="text-xs font-semibold text-[var(--color-text-heading)] tracking-tight">
-              EasySchematic
-            </span>
-          </div>
+          <a
+            href={PLATFORM_URL ?? undefined}
+            className="flex items-center gap-2 px-3 shrink-0 no-underline"
+            aria-label={BRAND_NAME}
+          >
+            <BrandWordmark size={22} />
+          </a>
           <div className="w-px h-5 bg-[var(--color-border)]" />
           {menuNames.map((name) => (
             <div key={name} className="relative">
@@ -933,8 +946,12 @@ export default function MenuBar() {
               </svg>
             )}
           </button>
-          <div className="w-px h-5 bg-[var(--color-border)] mx-1" />
-          <UserMenuButton />
+          {CLOUD_ENABLED && (
+            <>
+              <div className="w-px h-5 bg-[var(--color-border)] mx-1" />
+              <UserMenuButton />
+            </>
+          )}
         </div>
       </div>
 
@@ -1044,9 +1061,11 @@ export default function MenuBar() {
           </div>
 
           {/* Footer: user section */}
-          <div className="border-t border-[var(--color-border)] px-4 py-3 shrink-0">
-            <UserMenuButton />
-          </div>
+          {CLOUD_ENABLED && (
+            <div className="border-t border-[var(--color-border)] px-4 py-3 shrink-0">
+              <UserMenuButton />
+            </div>
+          )}
         </div>
       )}
 
