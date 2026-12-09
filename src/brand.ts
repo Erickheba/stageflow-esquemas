@@ -11,7 +11,7 @@ export const BRAND_SHORT = "Esquemas";
 export const BRAND_TAGLINE = "Diagramas de fluxo de sinal de áudio e vídeo";
 
 export const SOURCE_URL: string =
-  import.meta.env?.VITE_SOURCE_URL ?? "https://github.com/duremovich/EasySchematic";
+  import.meta.env?.VITE_SOURCE_URL ?? "https://github.com/Erickheba/stageflow-esquemas";
 
 export const UPSTREAM_NAME = "EasySchematic";
 export const UPSTREAM_URL = "https://github.com/duremovich/EasySchematic";
